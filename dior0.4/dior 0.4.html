@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dior 4.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <style>
+        body {
+            font-family: "Playfair Display", serif;
+            color: black;
+            margin: 0;
+            padding: 0;
+            background-color: black;
+        }
+
+        .nav-container {
+            background-color: #FADADD; 
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        .nav-links a {
+            font-family: "Montserrat", sans-serif;
+            color: black;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: beige;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border-radius: 30px; 
+            background-color: #fff;
+            padding: 5px 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+        }
+
+        .search-bar input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            outline: none;
+            flex-grow: 1;
+            font-family: "Playfair Display", serif;
+            background-color: transparent;
+            color: #333;
+        }
+
+        .search-bar input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        .search-bar button {
+            background-color: black;
+            border: none;
+            cursor: pointer;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .search-bar button:hover {
+            color: gold;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .container {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner {
+            background-image: url('dior 2 moodboard.webp'); 
+            background-size: cover;
+            color: white;
+            padding: 190px 0;
+            text-align: center;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .banner h1 {
+            margin: 0;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .shop-now-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin-top: 20px;
+            background-color: #FADADD;
+            color: black;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .shop-now-button:hover {
+            background-color: ivory;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .product {
+            flex-basis: 23%;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            max-width: 250px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            font-family: "Montserrat", sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: black;
+        }
+
+        @media (max-width: 768px) {
+            .product-container .container {
+                flex-basis: 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-container .container {
+                flex-basis: 100%;
+            }
+        }
+
+        .footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #ccc;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            color: #FADADD;
+        }
+
+        .product-page-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .product-sidebar {
+            width: 250px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .product-sidebar h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.2em;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .product-sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .product-sidebar ul li a {
+            text-decoration: none;
+            font-size: 1em;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .product-sidebar ul li a:hover {
+            color: #777;
+        }
+
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            padding: 20px;
+            margin-left: 20px;
+            flex: 1;
+        }
+
+        .product-card {
+            background-color: white;
+            width: 300px;
+            margin: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .product-card-content {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+            color: #222;
+        }
+
+        .product-card p {
+            font-size: 1em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #222;
+            margin: 10px 0;
+        }
+
+        .buy-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease-in-out;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .buy-button:hover {
+            background-color: #444;
+        }
+
+        .container {
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.flip-card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.flip-card {
+    width: 350px;
+    height: 280px;
+    background-color: transparent;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flip-card-front {
+    background-color: #FADADD;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Playfair Display", serif;
+}
+
+.flip-card-back {
+    background-color: black;
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Playfair Display", serif;
+}
+
+@media (max-width: 768px) {
+    .flip-card-container {
+        flex-direction: column;
+    }
+
+    .flip-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+.container01 {
+    background-color: beige;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: "Montserrat", sans-serif;
+}
+
+.container02 {
+    background-color: #FADADD;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: "Montserrat", sans-serif;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.team-member img {
+    width: 120px;
+    height: auto;
+    margin-right: 20px;
+    border-radius: 10px;
+}
+
+.team-member p {
+    flex: 1;
+    font-size: 16px;
+    color: black;
+}
+
+.team-member h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.team-member:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.team-member:nth-child(even) img {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+    .team-member {
+        flex-direction: column;
+    }
+
+        .team-member img {
+            margin-right: 0;
+            margin-left: 0;
+            margin-bottom: 10px;
+        }
+    }
+
+    .blog-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .blog-posts {
+            width: 70%;
+        }
+
+        .post {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .post h2 {
+            font-family: 'Times New Roman', serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .post p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+        }
+
+        .read-more:hover {
+            background-color: #555;
+        }
+
+        .sidebar {
+            width: 25%;
+            top: 20px;
+        }
+
+        .sidebar-section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-section h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-section ul li a {
+            text-decoration: none;
+            font-size: 16px;
+            color: #333;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .sidebar-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+    .font {
+        font-family: "Montserrat", sans-serif;
+    }
+
+    .font01 {
+        font-family: "Montserrat", sans-serif;
+    }
+
+    .font01 a:link {
+        color: black;
+        text-decoration: none;
+    }
+
+    .font01 a:visited {
+        color: black;
+        text-decoration: none;
+    }
+
+    .font01 a:hover {
+        color: gold;
+        text-decoration: underline;
+    }
+
+    .font01 a:active {
+        color: black;
+        text-decoration: none;
+    }
+
+        .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #FADADD;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 97%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .contact-form button {
+      background-color: gold;
+      color: black;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background-color: beige;
+      color: black;
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="color: white; font-weight: 700;">DIOR</h1>
+    </header>
+
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="#home" onclick="showPage('homepage', true)">Home</a></li>
+            <li><a href="#about" onclick="showPage('about-us')">About</a></li>
+            <li><a href="#blog" onclick="showPage('blog')">Blog</a></li>
+            <li><a href="#product" onclick="showPage('product')">Products</a></li>
+            <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button type="button" onclick="searchFunction()">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="homepage" class="container">
+        <div class="banner">
+            <h1>Experience The Essence Of Dior</h1>
+            <p>Discover the Art of Fashion, Iconic Designs, and Unparalleled Craftsmanship.</p>
+            <a href="#product" class="shop-now-button" onclick="showPage('product')">Shop Now</a>
+        </div>
+
+        <center><h1>Featured Products</h1></center>
+        <div class="product-container">
+            <div class="product">
+            <img src="dior sauvage.jpeg" alt="Dior Sauvage Eau De Parfum">
+            <p>Dior Sauvage Eau de Parfum</p>
+            <br />
+            <p1>Best selling men's fragrance</p1>
+            <br />
+            <p1>Fresh, spicy, and woody scent</p1>
+            <br />
+            <p1>Modern classic</p1>
+            <br />
+            <p1>Elegance and masculinity</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior lady dior handbag.jpeg" alt="Lady Dior Bag">
+            <p>Lady Dior Bag</p>
+            <br />
+            <p1>Iconic handbag</p1>
+            <br />
+            <p1>Luxurious design</p1>
+            <br />
+            <p1>"Cannage" quilting</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="miss dior eau de parfum.jpeg" alt="Miss Dior Eau de Parfum">
+            <p>Miss Dior Eau de Parfum</p>
+            <br />
+            <p1>Legendary fragrance</p1>
+            <br />
+            <p1>Romance and feminity</p1>
+            <br />
+            <p1>Floral notes of rose and jasmine</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior lip addict glow.jpeg" alt="Dior Addict Lip Glow">
+            <p>Dior Addict Lip Glow</p>
+            <br />
+            <p1>Flattering lip balm</p1>
+            <br />
+            <p1>Enhance lip natural color</p1>
+            <br />
+            <p1>Long lasting hydration</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior j'adore.jpeg" alt="J'adore Eau De Parfum">
+            <p>J'adore Eau de Parfum</p>
+            <br />
+            <p1>Iconic perfumes</p1>
+            <br />
+            <p1>Floral blend of ylang-ylang, jasmine and rose</p1>
+            <br />
+            <p1>Feminine luxury</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior forever foundation.jpeg" alt="Dior Forever Foundation">
+            <p>Dior Forever Foundation</p>
+            <br />
+            <p1>Iconic handbag</p1>
+            <br />
+            <p1>Luxurious design</p1>
+            <br />
+            <p1>"Cannage" quilting</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior prestige la creme.jpeg" alt="Dior Prestige La Crème">
+            <p>Dior Prestige La Crème</p>
+            <br />
+            <p1>Anti-aging skincare</p1>
+            <br />
+            <p1>Made from  Rose de Granville extracts</p1>
+            <br />
+            <p1>Luxurious effects</p1>
+            <br />
+        </div>
+
+        <div class="product">
+            <img src="dior book tote.jpeg" alt="Dior Book Tote">
+            <p>Dior Book Tote</p>
+            <br />
+            <p1>Trendy and spacious bag</p1>
+            <br />
+            <p1>Popular for both casual and formal wear</p1>
+            <br />
+            <p1>Bold design, practical size</p1>
+            <br />
+        </div>
+    </div>
+</div>
+
+    <div id="about-us" class="container" style="display: none;">
+        <center><h1>About Us</h1></center>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>History</h2>
+                </div>
+                <div class="flip-card-back">
+                    <p>Founded in 1946 by Christian Dior, the brand gained global fame with the 1947 "New Look", which redefined women's fashion with its elegant, feminine silhouettes.<br />After Dior's death in 1957, designers like Yves Saint Laurent and others continued his legacy, making Dior a symbol of luxury and style.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Mission</h2>
+                </div>
+                <div class="flip-card-back">
+                    <p>Dior's mission is to inspire beauty, elegance, and innovation, delivering high-quality fashion and luxury products that embody timeless sophistication.</p>
+                </div>
+            </div>
+        </div>
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Values</h2>
+                </div>
+                <div class="flip-card-back">
+                    <p>Dior upholds values of creativity, craftsmanship, and excellence, with a strong emphasis on femininity, inclusivity, and sustainability in fashion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container01">
+        <h2>Key Team Member</h2>
+                <h3>Founder</h3>
+
+                <div class="team-member">
+                <img src="christian dior.jpeg" alt="Christian Dior">
+                <p>Christian Dior :<br />The iconic French fashion designer who revolutionized fashion with his New Look in 1947.</p>
+            </div>
+            <h3>Creative Director - Women's Collection</h3>
+                <div class="team-member">
+                <img src="maria grazia chiuri.jpeg" alt="Maria Grazia Chiuri">
+                <p>Maria Grazia Chiuri :<br />The first female creative director of Dior, known for her feminist approach and innovative designs.</p>
+            </div>
+            <h3>Creative Director - Dior Men</h3>
+                <div class="team-member">
+                <img src="kim jones.jpeg" alt="Kim Jones">
+                <p>Kim Jones :<br />Renowned for blending streetwear and luxury, bringing a fresh, modern twist to Dior's men's fashion.</p>
+            </div>
+
+                <h3>Short Bios</h3>
+                <p>Each member plays a vital role in continuing the legacy of Dior by introducing new styles and staying relevant in the modern fashion landscape.</p>
+            </div>
+            <br />
+            <div class="container02">
+                <h2>Achievements</h2>
+                <h3>Milestones</h3>
+                <p><b>1947</b> -<br />Introduction of the iconic New Look collection, revolutionizing women's fashion. Expansion into fragrances with Miss Dior, which remains a flagship scent.</p>
+                <p><b>Awards and Recognition</b> -<br />Over the years, Dior has received numerous fashion awards, and its products are regularly worn by celebrities and influencers on global stages such as the Oscars, Cannes Film Festival, and more.</p>
+                <p><b>Collaborations</b> -<br />The brand has collaborated with high-profile figures in art, fashion, and sports, such as the Dior x Nike collaboration.</p>
+                <h2>Why Choose Us?</h2>
+                <h3>Unique Selling Points</h3>
+                <p>Dior stands out for its commitment to craftsmanship, elegance, and a legacy of haute couture. The brand consistently innovates, whether through fashion or collaborations, setting trends while maintaining a timeless quality. Dior's combination of heritage and modern design makes it one of the most recognized and desirable luxury brands in the world, known for delivering exclusive products with unparalleled attention to detail.</p>
+            </div>
+    </div>
+
+    <div id="blog" class="container" style="display: none;">
+    <header>
+            <h1>Welcome To Our Blog</h1>
+            <p>Your source for the latest updates and insights about Dior</p>
+    </header>
+    <div class="blog-container">
+        <section class="blog-posts">
+            <article class="post">
+                <img src="spring-summer 2025 ready" alt="Dior Post 1">
+                <h2>Spring-Summer 2025 Ready-to-Wear Show</h2>
+                <p>On the runway, where time is suspended from that of fashion, the collection exalts the force and assertive<br />power of contemporary feminity.</p>
+                <a href="https://www.dior.com/en_my/fashion/womens-fashion/ready-to-wear-shows/spring-summer-2025-ready-to-wear-show" class="read-more">Discover</a>
+            </article>
+
+            <article class="post">
+                <img src="la cabine dior" alt="Dior Post 2">
+                <h2>La Cabine Dior</h2>
+                <p>Discover the series La Cabine Dior, a fascinating odyssey that discloses the infinite reinvention(s)<br />of Dior style in images.</p>
+                <a href="https://www.dior.com/en_my/fashion/news-savoir-faire/folder-news-and-events/la-cabine-dior" class="read-more">Discover</a>
+            </article>
+
+            <article class="post">
+                <img src="the savoir-faire" alt="Dior Post 3">
+                <h2>The Savoir-Faire of The My Dior Creations</h2>
+                <p>A fusion of Victoire de Castellane's singular vision and the House's heritage, the My Dior Collection is reinvented, revealing luminous creations</p>
+                <a href="https://www.dior.com/en_my/fashion/news-savoir-faire/folder-news-and-events/the-savoir-faire-of-the-my-dior-creations" class="read-more">Discover</a>
+            </article>
+        </section>
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li><a href="https://www.dior.com/en_my/fashion/womens-fashion/ready-to-wear-shows/spring-summer-2025-ready-to-wear-show">Spring-Summer 2025 Ready-to-Wear Show</a></li>
+                    <li><a href="https://www.dior.com/en_my/fashion/news-savoir-faire/folder-news-and-events/la-cabine-dior">La Cabine Dior</a></li>
+                    <li><a href="https://www.dior.com/en_my/fashion/news-savoir-faire/folder-news-and-events/the-savoir-faire-of-the-my-dior-creations">The Savoir-Faire of The My Dior Creations</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+    <div id="product" class="container product-page" style="display: none;">
+        <center><h1>Our Products</h1></center>
+        <div class="product-page-container">
+        <div class="product-sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#" data-category="all" onclick="filterProducts('all')">All Products</a></li>
+                <li><a href="#" data-category="womanwear" onclick="filterProducts('womanwear')">Woman's Wear</a></li>
+                <li><a href="#" data-category="menwear" onclick="filterProducts('menwear')">Men's Wear</a></li>
+                <li><a href="#" data-category="bags" onclick="filterProducts('bags')">Bags</a></li>
+                <li><a href="#" data-category="shoes" onclick="filterProducts('shoes')">Shoes</a></li>
+                <li><a href="#" data-category="fragrances" onclick="filterProducts('fragrances')">Fragrances</a></li>
+            </ul>
+        </div>
+
+        <div class="product-section">
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau forte" alt="Product 1">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU FORTE</h3>
+                    <p>Alcohol free fragrance - Fresh and Intense notes</p>
+                    <p class="product-price">RM570.00</p>
+                    <a href="https://www.dior.com/en_my/beauty/products/sauvage-eau-forte-Y0998025.html" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage elixir" alt="Product 2">
+                <div class="product-card-content">
+                    <h3>SAUVAGE ELIXIR</h3>
+                    <p>Elixir - Spicy,Fresh and Woody notes</p>
+                    <p class="product-price">RM775.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage elixir - limited edition" alt="Product 3">
+                <div class="product-card-content">
+                    <h3>SAUVAGE ELIXIR - LIMITED EDITION</h3>
+                    <p>Fragrance Elixir - Spicy,Fresh and Woody notes - Gift Case</p>
+                    <p class="product-price">RM775.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage parfum" alt="Product 4">
+                <div class="product-card-content">
+                    <h3>SAUVAGE PARFUM</h3>
+                    <p>Parfum - Citrus and Woody notes - Refillable</p>
+                    <p class="product-price">RM485.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage parfum refill" alt="Product 5">
+                <div class="product-card-content">
+                    <h3>SAUVAGE PARFUM REFILL</h3>
+                    <p>Fragrance Refill - Citrus and Woody notes</p>
+                    <p class="product-price">RM1,550.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage parfum - limited edition" alt="Product 6">
+                <div class="product-card-content">
+                    <h3>SAUVAGE PARFUM - LIMITED EDITION</h3>
+                    <p>Parfum - Citrus and Woody notes - Gift Case</p>
+                    <p class="product-price">RM775.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de parfum" alt="Product 7">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE PARFUM</h3>
+                    <p>Eau De Parfum - Citrus and Vanilla notes - Refillable</p>
+                    <p class="product-price">RM405.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de parfum refill" alt="Product 8">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE PARFUM REFILL</h3>
+                    <p>Eau De Parfum Refill - Citrus and Vanilla notes</p>
+                    <p class="product-price">RM1,330.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de parfum - limited edition" alt="Product 9">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE PARFUM - LIMITED EDITION</h3>
+                    <p>Eau De Parfum - Citrus and Vanilla notes - Gift Case</p>
+                    <p class="product-price">RM665.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de toilette" alt="Product 10">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE TOILETTE</h3>
+                    <p>Eau De Toilette - Fresh,Citrus and Woody notes</p>
+                    <p class="product-price">RM360.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de toilette refill" alt="Product 11">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE TOILETTE REFILL</h3>
+                    <p>Fragrance Refill - Fresh,Citrus and Woody notes - Refillable</p>
+                    <p class="product-price">RM1,150.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fragrances">
+                <img src="sauvage eau de toilette - limited edition" alt="Product 12">
+                <div class="product-card-content">
+                    <h3>SAUVAGE EAU DE TOILETTE - LIMITED EDITION</h3>
+                    <p>Eau De Toilette - Fresh,Citrus and Woody notes - Gift Case</p>
+                    <p class="product-price">RM575.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps hooded sweater" alt="Product 13">
+                <div class="product-card-content">
+                    <h3>DiorAlps Hooded Sweater</h3>
+                    <p></p>
+                    <p class="product-price">RM8,400.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps sweater" alt="Product 14">
+                <div class="product-card-content">
+                    <h3>DiorAlps Sweater</h3>
+                    <p></p>
+                    <p class="product-price">RM9,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps mock neck sweater" alt="Product 15">
+                <div class="product-card-content">
+                    <h3>DiorAlps Mock Neck Sweater</h3>
+                    <p></p>
+                    <p class="product-price">RM10,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps three-quarter sleeve hooded sweater" alt="Product 16">
+                <div class="product-card-content">
+                    <h3>DiorAlps Three-Quarter Sleeve Hooded Sweater</h3>
+                    <p></p>
+                    <p class="product-price">RM9,600.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps belted puffer jacket" alt="Product 17">
+                <div class="product-card-content">
+                    <h3>DiorAlps Belted Puffer Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM29,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps mock neck cardigan" alt="Product 18">
+                <div class="product-card-content">
+                    <h3>DiorAlps Mock Neck Cardigan</h3>
+                    <p></p>
+                    <p class="product-price">RM11,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps mock-neck sweater" alt="Product 19">
+                <div class="product-card-content">
+                    <h3>DiorAlps Mock-Neck Sweater</h3>
+                    <p></p>
+                    <p class="product-price">RM8,400.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps bomber jacket" alt="Product 20">
+                <div class="product-card-content">
+                    <h3>DiorAlps Bomber Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM12,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps hooded cropped puffer jacket" alt="Product 21">
+                <div class="product-card-content">
+                    <h3>DiorAlps Hooded Cropped Puffer Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM24,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps top" alt="Product 22">
+                <div class="product-card-content">
+                    <h3>DiorAlps Top</h3>
+                    <p></p>
+                    <p class="product-price">RM3,800.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps cropped bomber jacket.jpeg" alt="Product 23">
+                <div class="product-card-content">
+                    <h3>DiorAlps Cropped Bomber Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM17,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps zipped miniskirt.jpeg" alt="Product 24">
+                <div class="product-card-content">
+                    <h3>DiorAlps Zipped Miniskirt</h3>
+                    <p></p>
+                    <p class="product-price">RM10,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps mock-neck cardigan.jpeg" alt="Product 25">
+                <div class="product-card-content">
+                    <h3>DiorAlps Mock-Neck Cardigan</h3>
+                    <p></p>
+                    <p class="product-price">RM13,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps fitted ski pants" alt="Product 26">
+                <div class="product-card-content">
+                    <h3>DiorAlps Fitted Ski Pants</h3>
+                    <p></p>
+                    <p class="product-price">RM12,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="womanwear">
+                <img src="dior alps belted puffer vest" alt="Product 27">
+                <div class="product-card-content">
+                    <h3>DiorAlps Belted Puffer Vest</h3>
+                    <p></p>
+                    <p class="product-price">RM23,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique puffer overshirt" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Puffer Overshirt</h3>
+                    <p></p>
+                    <p class="product-price">RM15,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="CD Icon Embroidery Tailored Track Pants.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Embroidery Tailored Track Pants</h3>
+                    <p></p>
+                    <p class="product-price">RM6,700.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon half-zip sweatshirt" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Half-Zip Sweatshirt</h3>
+                    <p></p>
+                    <p class="product-price">RM8,400.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique puffer jacket.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Puffer Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM18,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique lightewight puffer vest" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Lightweight Puffer Vest</h3>
+                    <p></p>
+                    <p class="product-price">RM13,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon track pants" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Track Pants</h3>
+                    <p></p>
+                    <p class="product-price">RM11,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique track pants.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Track Pants</h3>
+                    <p></p>
+                    <p class="product-price">RM11,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon embroidery shirt" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Embroidery Shirt</h3>
+                    <p></p>
+                    <p class="product-price">RM7,800.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique track jacket" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Track Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM14,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="dior oblique hooded sweatshirt" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Oblique Hooded Sweatshirt</h3>
+                    <p></p>
+                    <p class="product-price">RM10,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon varsity jacket" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Varsity Jacket</h3>
+                    <p></p>
+                    <p class="product-price">RM22,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon carpenter jeans" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Carpenter Jeans</h3>
+                    <p></p>
+                    <p class="product-price">RM7,800.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="cd icon relaxed-fit-t-shirt" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>CD Icon Relaxed-Fit T-Shirt</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="menwear">
+                <img src="weekender 25" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Weekender 25</h3>
+                    <p class="product-price">RM11,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="mini saddle messenger bag with flap" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Mini Saddle Messenger Bag with Flap</h3>
+                    <p></p>
+                    <p class="product-price">RM9,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="east-west tote bag" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>East-West Tote Bag</h3>
+                    <p></p>
+                    <p class="product-price">RM14,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="zipped briefcase" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Zipped Briefcase</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="saddle zip backpack" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Saddle Zip Backpack</h3>
+                    <p></p>
+                    <p class="product-price">RM14,000.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="rider 2.0 zipped massenger bag" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Rider 2.0 Zipped Messenger Bag</h3>
+                    <p></p>
+                    <p class="product-price">RM11,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="saddle triple pouch" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Saddle Triple Pouch</h3>
+                    <p></p>
+                    <p class="product-price">RM13,500.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="30 montaigne bag" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>30 Montaigne Bag</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="dior book tote.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Book Tote</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="dior groove 20 bag" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior groove 20 bag</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bags">
+                <img src="dior travel backpack" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Travel Backpack</h3>
+                    <p></p>
+                    <p class="product-price">RM3,300.00</p>
+                    <a href="#" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="c'est dior sneaker" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>C'est Dior Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM5,200.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/KCK424VEA_S16W" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="dior vibe sneaker" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Vibe Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM5,200.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/KCK415OFK_S19W" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="dior star platform sneaker.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Star Platform Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM4,700.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/KCK413CLD_S19W" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="dior chrono sneaker.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Chrono Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM5,200.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/KCK414TRM_S10W" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="walk'n'dior platform sneaker" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Walk'n'Dior Platform Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM5,300.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/KCK385OBE_S33G" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="b23 high-top sneaker" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>B23 High-Top Sneaker</h3>
+                    <p></p>
+                    <p class="product-price">RM5,300.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/3SH126ZSA_H961" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="Dior Granville Chukka Boot" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Granville Chukka Boot</h3>
+                    <p></p>
+                    <p class="product-price">RM5,100.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/3BO365ZYJ_H900" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="Dior Granville Loafer.jpeg" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Granville Loafer</h3>
+                    <p></p>
+                    <p class="product-price">RM4,800.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/3LO129ZUJ_H969" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="Dior Combat Ankle Boot" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Combat Ankle Boot</h3>
+                    <p></p>
+                    <p class="product-price">RM5,900.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/3BO337ZXF_H961" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="shoes">
+                <img src="Dior Combat Chelsea Boot" alt="Product 28">
+                <div class="product-card-content">
+                    <h3>Dior Combat Chelsea Boot</h3>
+                    <p></p>
+                    <p class="product-price">RM5,900.00</p>
+                    <a href="https://www.dior.com/en_my/fashion/products/3BO354ZJQ_H969" class="buy-button">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div id="contact" class="container" style="display: none;">
+    <center><h1>Contact Information</h1></center>
+    <div class="font">
+    <center><p><b>Contact Number</b> : +60 3-1234 5678</p></center>
+    <center><p><b>Email</b> : Contact@gmail.com</p></center>
+    <center><p><b>Adress</b> : Christian Dior Couture Headquarters,<br />30 Avenue Montaigne,<br />75008 Paris,<br />France</p></center>
+    <center><p><b>Business Hour</b> : Monday to Saturday: 10:00 AM – 7:00 PM<br /> Sunday: 12:00 PM – 6:00 PM</p></center>
+    <div class="font01">
+    <center><a href="https://www.google.com/maps/search/dior/@2.7393933,101.8134188,11z?authuser=0&entry=ttu&g_ep=EgoyMDI0MTAwOS4wIKXMDSoASAFQAw%3D%3D">Map Location</a></center>
+</div>
+    </div>
+    <div class="contact-form">
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+    <br />
+    <br />
+    <div class="font01">
+    <p>Follow Us :-</p>     <a href="https://www.instagram.com/dior/">Instagram</a>     <a href="https://www.tiktok.com/@dior">Tiktok</a>     <a href="https://www.pinterest.fr/dior/">Pinterest</a>     <a href="https://www.snapchat.com/add/dior">Snapchat</a>     <a href="https://www.facebook.com/Dior/">Facebook</a>
+</div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Dior Unofficial. All rights reserved.</p>
+        <div>
+            <a href="https://www.facebook.com/Dior/">Facebook</a>
+            <a href="https://www.instagram.com/dior/">Instagram</a> 
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId, isHome = false) {
+            const sections = ["homepage", "about-us", "blog", "product", "contact"];
+            sections.forEach(section => {
+                document.getElementById(section).style.display = "none";
+            });
+            document.getElementById(pageId).style.display = "block";
+
+            if (isHome) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function searchFunction() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            alert('Search for: ' + searchInput);
+        }
+
+    function filterProducts(category) {
+        const products = document.querySelectorAll('.product-card');
+        products.forEach(product => {
+            if (category === 'all' || product.getAttribute('data-category') === category) {
+                product.style.display = 'block';
+            } else {
+                product.style.display = 'none';
+            }
+        });
+    }
+    </script>
+</body>
+</html>
